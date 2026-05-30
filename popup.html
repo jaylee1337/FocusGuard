@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusGuard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container" id="container">
+
+    <!-- ── Header ── -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"
+                  fill="url(#popup-shield-grad)" opacity="0.9"/>
+            <path d="M10 7h4v4l-2 2-2-2V7zm0 10h4v-4l-2-2-2 2v4z"
+                  fill="white" opacity="0.85"/>
+            <defs>
+              <linearGradient id="popup-shield-grad" x1="3" y1="1" x2="21" y2="23">
+                <stop offset="0%" stop-color="#7c3aed"/>
+                <stop offset="100%" stop-color="#3b82f6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1 class="logo-name">FocusGuard</h1>
+          <span class="logo-tagline">Anti Doom Scroll</span>
+        </div>
+      </div>
+      <label class="toggle" id="masterToggleLabel" title="Enable / Disable">
+        <input type="checkbox" id="masterToggle" checked>
+        <span class="toggle-track">
+          <span class="toggle-thumb"></span>
+        </span>
+      </label>
+    </header>
+
+    <!-- ── Active Timers ── -->
+    <section class="section" id="timersSection">
+      <h2 class="section-title">
+        <span class="section-dot active"></span>
+        Active Timers
+      </h2>
+      <div id="timersList" class="timers-list">
+        <div class="empty-state" id="noTimers">
+          <span class="empty-icon">🛡️</span>
+          <span>No tracked tabs open</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Time Limit ── -->
+    <section class="section">
+      <h2 class="section-title">
+        <span class="section-dot"></span>
+        Time Limit
+      </h2>
+      <div class="slider-row">
+        <input type="range" id="timeLimit" min="1" max="30" value="5" class="slider" step="1">
+        <div class="slider-badge" id="timeLimitBadge">
+          <span id="timeLimitValue">5</span><small>min</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Managed Platforms ── -->
+    <section class="section">
+      <h2 class="section-title">
+        <span class="section-dot"></span>
+        Platforms
+      </h2>
+      <div id="platformsList" class="platforms-list">
+        <!-- Populated by popup.js -->
+      </div>
+    </section>
+
+    <!-- ── Today's Stats ── -->
+    <section class="section">
+      <h2 class="section-title">
+        <span class="section-dot"></span>
+        Today
+      </h2>
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-value" id="statTime">0m</span>
+          <span class="stat-label">Time Tracked</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statClosed">0</span>
+          <span class="stat-label">Tabs Closed</span>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

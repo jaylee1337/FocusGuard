@@ -1,0 +1,245 @@
+/* ==========================================================
+   FocusGuard — Warning Notification Styles (content.css)
+
+   Non-intrusive toast notification in the bottom-right corner.
+   Does NOT block page interaction.
+   All selectors prefixed with "focusguard-" to avoid collisions.
+   ========================================================== */
+
+/* ── Toast container (bottom-right, no backdrop) ── */
+#focusguard-warning {
+  all: initial !important;
+  display: block !important;
+  position: fixed !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  left: auto !important;
+  top: auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: calc(100vw - 40px) !important;
+  z-index: 2147483647 !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+  animation: focusguard-slidein 0.5s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+}
+
+@keyframes focusguard-slidein {
+  from {
+    transform: translateX(calc(100% + 24px));
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Slide-out for hiding */
+#focusguard-warning.focusguard-hiding {
+  animation: focusguard-slideout 0.35s cubic-bezier(0.5, 0, 0.75, 0) forwards !important;
+}
+
+@keyframes focusguard-slideout {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(calc(100% + 24px));
+    opacity: 0;
+  }
+}
+
+/* ── Toast card ── */
+.focusguard-toast {
+  all: initial !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: min(280px, calc(100vw - 40px)) !important;
+  background: linear-gradient(
+    160deg,
+    rgba(22, 20, 45, 0.97),
+    rgba(10, 8, 26, 0.99)
+  ) !important;
+  border: 1px solid rgba(124, 58, 237, 0.3) !important;
+  border-radius: 16px !important;
+  padding: 18px 20px 16px !important;
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 0 60px rgba(124, 58, 237, 0.1) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+  box-sizing: border-box !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ── Header row: icon + title + dismiss ── */
+.focusguard-toast-header {
+  all: initial !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 14px !important;
+  font-family: inherit !important;
+}
+
+.focusguard-toast-dismiss {
+  all: initial !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-left: auto !important;
+  width: 24px !important;
+  height: 24px !important;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #64748b !important;
+  font-size: 16px !important;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif !important;
+  line-height: 1 !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  flex-shrink: 0 !important;
+}
+
+.focusguard-toast-dismiss:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #e2e8f0 !important;
+}
+
+.focusguard-toast-icon {
+  all: initial !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+  background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(59, 130, 246, 0.2)) !important;
+  flex-shrink: 0 !important;
+}
+
+.focusguard-toast-icon svg {
+  display: block !important;
+}
+
+.focusguard-toast-title {
+  all: initial !important;
+  display: block !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #e2e8f0 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.3 !important;
+}
+
+/* ── Countdown area ── */
+.focusguard-toast-body {
+  all: initial !important;
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 8px !important;
+  margin-bottom: 14px !important;
+  padding: 10px 14px !important;
+  background: rgba(124, 58, 237, 0.06) !important;
+  border: 1px solid rgba(124, 58, 237, 0.12) !important;
+  border-radius: 10px !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+}
+
+.focusguard-toast-countdown {
+  all: initial !important;
+  display: block !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, #a78bfa, #7c3aed, #3b82f6) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  line-height: 1 !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.focusguard-toast-unit {
+  all: initial !important;
+  display: block !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+  font-size: 12px !important;
+  color: #64748b !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* ── Message text ── */
+.focusguard-toast-message {
+  all: initial !important;
+  display: block !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+  font-size: 12px !important;
+  color: #94a3b8 !important;
+  margin-bottom: 14px !important;
+  line-height: 1.4 !important;
+}
+
+/* ── Close Now button ── */
+.focusguard-toast-btn {
+  all: initial !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif !important;
+  background: linear-gradient(135deg, #7c3aed, #3b82f6) !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 10px 0 !important;
+  border-radius: 10px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  box-shadow: 0 3px 12px rgba(124, 58, 237, 0.3) !important;
+  width: 100% !important;
+  text-align: center !important;
+  letter-spacing: 0.01em !important;
+}
+
+.focusguard-toast-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 5px 18px rgba(124, 58, 237, 0.4) !important;
+  filter: brightness(1.1) !important;
+}
+
+.focusguard-toast-btn:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+/* ── Danger state (<10 seconds) ── */
+.focusguard-toast-countdown.focusguard-danger {
+  background: linear-gradient(135deg, #f87171, #ef4444, #dc2626) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  animation: focusguard-shake 0.5s ease-in-out infinite !important;
+}
+
+.focusguard-toast.focusguard-danger-border {
+  border-color: rgba(239, 68, 68, 0.4) !important;
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.45),
+    0 0 40px rgba(239, 68, 68, 0.1) !important;
+}
+
+@keyframes focusguard-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
